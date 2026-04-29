@@ -185,6 +185,10 @@
                              "steam-logo-254w.png" "Steam")
                            ,(brass-badge
                              req
+                             "https://store.playstation.com/product/JB2171-PPSA36110_00-0794512359897648/"
+                             "ps5-logo-254w.png" "PS5")
+                           ,(brass-badge
+                             req
                              "https://www.xbox.com/games/store/brass-a-peaceful-cozy-adventure/9mstlw907dbf"
                              "xbox-logo-200w.png" "Xbox One")
                            ,(brass-badge
