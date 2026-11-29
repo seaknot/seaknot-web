@@ -286,8 +286,14 @@
 
            ))))))))
 
-(define-http-handler #/^\/static\//
-  (let ((handler (file-handler)))
+;; Serve only files under ./static.  The part after "/static" is passed to
+;; file-handler, so "/static/../x" becomes "/../x" and is rejected (403).
+;; Directory listing is disabled.
+(define-http-handler #/^\/static(\/.*)$/
+  (let ((handler (file-handler
+                  :root "./static"
+                  :directory-index '()
+                  :path-trans (^[req] ((request-path-rxmatch req) 1)))))
     (^[req app]
       (parameterize ((file-mime-type
                       (^[path]
