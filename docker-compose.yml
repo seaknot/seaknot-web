@@ -2,6 +2,7 @@ version: '2'
 services:
   web:
     build: .
+    restart: unless-stopped
     environment:
       VIRTUAL_HOST: seaknot.dev
       LETSENCRYPT_HOST: seaknot.dev
