@@ -299,7 +299,9 @@
                       (^[path]
                         (rxmatch-case path
                                       [#/\.svg$/ () "image/svg+xml"]
-                                      [else ()])) ; fallback
+                                      [#/\.wasm$/ () "application/wasm"]
+                                      [#/\.json$/ () "application/json"]
+                                      [else #f])) ; fall back to makiki defaults
                       ))
         (handler req app)))))
 
